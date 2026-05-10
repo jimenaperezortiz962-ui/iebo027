@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEBO Plantel 27 Betania | Página Oficial</title>
+    <style>
+        :root {
+            --verde-iebo: #008f39;
+            --verde-oscuro: #006622;
+            --blanco: #ffffff;
+            --gris: #f4f4f4;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--gris); color: #333; line-height: 1.6; }
+
+        /* --- NAVEGACIÓN CORREGIDA CON LOGO --- */
+        nav {
+            background: var(--blanco);
+            padding: 10px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--verde-iebo);
+            font-weight: bold;
+        }
+        .nav-logo img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--verde-iebo);
+        }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--verde-iebo); 
+            margin-left: 20px; 
+            font-weight: bold; 
+        }
+
+        /* --- SECCIÓN PRINCIPAL (HERO) CORREGIDA --- */
+        .hero {
+            /* Color de fondo por si la imagen tarda en cargar */
+            background-color: var(--verde-oscuro);
+            height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            /* La imagen se aplica mediante el ID para asegurar compatibilidad */
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        .hero h1 { font-size: 3.5rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.7); }
+        .hero p { font-size: 1.2rem; text-shadow: 1px 1px 4px rgba(0,0,0,0.7); }
+
+        .container { max-width: 900px; margin: auto; padding: 20px; }
+        section { background: white; padding: 25px; margin: 20px 0; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h2 { color: var(--verde-iebo); margin-bottom: 20px; border-bottom: 2px solid var(--verde-iebo); display: inline-block; }
+
+        .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        .galeria img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+
+        footer { background: var(--verde-iebo); color: white; text-align: center; padding: 30px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#inicio" class="nav-logo">
+            <img src="logo.jpg" onerror="this.src='logo.jpg.jpg'" alt="Logo IEBO">
+            <span style="font-size: 1.4rem;">IEBO Plantel 27</span>
+        </a>
+        <div class="nav-links">
+            <a href="#galeria">Galería</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero-principal">
+        <h1>Orgullo Bethania</h1>
+        <p>Hacia la excelencia educativa con valores y compromiso social.</p>
+    </header>
+
+    <div class="container">
+        <section id="galeria">
+            <h2>Galería de Actividades</h2>
+            <div class="galeria">
+                <img src="foto1.jpeg" onerror="this.src='foto1.jpeg.jpeg'">
+                <img src="foto2.jpeg" onerror="this.src='foto2.jpeg.jpeg'">
+                <img src="foto3.jpeg" onerror="this.src='foto3.jpeg.jpeg'">
+                <img src="foto4.jpeg" onerror="this.src='foto4.jpeg.jpeg'">
+                <img src="foto5.jpeg" onerror="this.src='foto5.jpeg.jpeg'">
+                <img src="foto7.jpeg" onerror="this.src='foto7.jpeg.jpeg'">
+            </div>
+        </section>
+
+        <section>
+            <h2>Video de la Comunidad</h2>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px;">
+                <iframe src="https://www.youtube.com/embed/u6iyO-yLRz4" 
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" 
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p><strong>📞 Teléfono:</strong> 287 141 9487</p>
+            <p><strong>📍 Ubicación:</strong> Calle Bethel s/n, Bethania, Tuxtepec, Oaxaca.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Instituto de Estudios de Bachillerato del Estado de Oaxaca | Plantel 27</p>
+    </footer>
+
+    <script>
+        // SCRIPT ESPECIAL PARA CARGAR LA IMAGEN PRINCIPAL CORRECTAMENTE
+        const hero = document.getElementById('hero-principal');
+        
+        // Intenta cargar foto6.jpeg, si falla intenta con el nombre largo de WhatsApp
+        const imgPrincipal = new Image();
+        imgPrincipal.src = 'foto6.jpeg';
+        
+        imgPrincipal.onload = function() {
+            hero.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('foto6.jpeg')";
+        };
+        
+        imgPrincipal.onerror = function() {
+            // Si no encuentra foto6.jpeg, intenta con el nombre duplicado o el original de WhatsApp
+            hero.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('foto6.jpeg.jpeg')";
+        };
+    </script>
+</body>
+</html>
